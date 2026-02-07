@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="log-path">/app/tools/service/logs</Property>
+    </Properties>
+
+    <Appenders>
+        <RollingFile name="spring-log"
+                     fileName="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/spring-test.log"
+                     filePattern="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/spring-test-%d{yyyy-MM-dd-HH}.gz">
+            <PatternLayout pattern="%d %p %C{1.} [%t] %m%n" />
+            <LevelRangeFilter minLevel="info" maxLevel="info"
+                              onMatch="ACCEPT" onMismatch="DENY" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"
+                                           modulate="true" />
+            </Policies>
+        </RollingFile>
+
+        <Console name="console-log" target="SYSTEM_OUT">
+                <PatternLayout
+                        pattern="[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n" />
+            </Console>
+
+        <RollingRandomAccessFile name="events-log"
+                                 fileName="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/events-test.json"
+                                 filePattern="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/events-test-%d{yyyy-MM-dd-HH}.gz">
+            <PatternLayout pattern="%m%n" />
+            <LevelRangeFilter minLevel="info" maxLevel="info"
+                              onMatch="ACCEPT" onMismatch="DENY" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"
+                                           modulate="true" />
+            </Policies>
+        </RollingRandomAccessFile>
+
+        <RollingRandomAccessFile name="s2s-log"
+                                 fileName="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/s2s-test-log.json"
+                                 filePattern="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/s2s-test-log-%d{yyyy-MM-dd-HH}.gz">
+            <PatternLayout pattern="%m%n" />
+            <LevelRangeFilter minLevel="info" maxLevel="info"
+                              onMatch="ACCEPT" onMismatch="DENY" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"
+                                           modulate="true" />
+            </Policies>
+        </RollingRandomAccessFile>
+
+        <RollingRandomAccessFile name="error-log"
+                                 fileName="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/error-test.log"
+                                 filePattern="${sys:APP_LOG_ROOT:-/app/tools/service/logs}/error-test-%d{yyyy-MM-dd-HH}.gz">
+            <PatternLayout pattern="%d %p %C{1.} [%t] %m%n" />
+            <LevelRangeFilter minLevel="info" maxLevel="info"
+                              onMatch="ACCEPT" onMismatch="DENY" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"
+                                           modulate="true" />
+            </Policies>
+        </RollingRandomAccessFile>
+    </Appenders>
+
+    <Loggers>
+
+        <AsyncLogger name="events-log" level="info"
+                     additivity="false">
+            <AppenderRef ref="events-log" />
+        </AsyncLogger>
+
+        <AsyncLogger name="s2s-log" level="info"
+                     additivity="false">
+            <AppenderRef ref="s2s-log" />
+        </AsyncLogger>
+
+        <AsyncLogger name="error-log" level="info"
+                     additivity="false">
+            <AppenderRef ref="error-log" />
+        </AsyncLogger>
+
+        <AsyncRoot level="info" includeLocation="true">
+            <AppenderRef ref="console-log" />
+            <AppenderRef ref="spring-log" />
+        </AsyncRoot>
+
+    </Loggers>
+</Configuration>

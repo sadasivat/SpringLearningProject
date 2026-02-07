@@ -1,0 +1,1 @@
+spring-boot:run "-Dspring-boot.run.arguments=--confpath='.' --env='dev' --spring.security.user.password='ourpassword'" -Dorg.slf4j.simpleLogger.defaultLogLevel=debug
